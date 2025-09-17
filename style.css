@@ -1,0 +1,209 @@
+/* style.css */
+
+/* Reset & General */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+  color: #fff;
+  line-height: 1.4;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  position: sticky;
+  top: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  transition: transform 0.4s ease-in-out;
+}
+
+.navbar.hide {
+  transform: translateY(-100%);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  height: 80px;
+  width: auto;
+}
+
+.logo span {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #00ff88;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 2rem;
+}
+
+.navbar a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #00ff88;
+}
+
+/* Hero */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: url('https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf') no-repeat center/cover;
+  position: relative;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+
+.hero h1, .hero p, .hero .btn {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 3rem;
+}
+
+.hero p {
+  margin: 1rem 0;
+}
+
+.btn {
+  padding: 0.7rem 1.5rem;
+  background: #00ff88;
+  color: #000;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+}
+
+/* Fixtures */
+.fixtures {
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.fixtures-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.fixture-card {
+  background: rgba(255,255,255,0.1);
+  padding: 1.5rem;
+  border-radius: 15px;
+  backdrop-filter: blur(5px);
+  transition: transform 0.3s ease;
+}
+
+.fixture-card:hover {
+  transform: translateY(-10px);
+}
+
+/* News */
+.news {
+  padding: 3rem 2rem;
+  text-align: center;
+  background: #15232d;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.news-card {
+  background: rgba(255,255,255,0.08);
+  padding: 1.5rem;
+  border-radius: 15px;
+  transition: background 0.3s ease;
+}
+
+.news-card:hover {
+  background: rgba(0,255,136,0.2);
+}
+
+/* Footer */
+.footer {
+  background: #0b141a;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.moving-text {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.moving-text p {
+  display: inline-block;
+  padding-left: 100%;
+  animation: moveText 15s linear infinite;
+  color: #00ff88;
+  font-weight: 600;
+}
+
+@keyframes moveText {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.copyright {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #bbb;
+}
+
+.ticket-btn {
+  background: #f9c80e;
+  color: #111;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.ticket-btn:hover {
+  background: #111;
+  color: #f9c80e;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
